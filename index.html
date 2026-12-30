@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- Made from page/index.html by scripts/build.mjs. Change that file, then run: npm run build:page -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" type="image/png" href="/favicon.png">
+<title>Resend | Ortiz&amp;Co.</title>
+<style>
+@font-face{font-family:"Crimson Pro";src:url(/fonts/CrimsonPro-Variable.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Inter;src:url(/fonts/Inter-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+body{margin:0}
+/* Values from the O&C. Design System tokens */
+.rd{--page:#ffffff;--ink:#111110;--ink-muted:#5a5a55;--brand:#000000;--on-brand:#ffffff;--accent:#ffdf6c;--on-accent:#000000;--raised:#ffffff;--sunken:#f5f5f2;--line:#e8e8e4;--success:#0a6146;--success-soft:#d9f1e4;--danger:#b3261e;--danger-soft:#fde4e1;--shadow-overlay:0 8px 32px rgba(0,0,0,.18);--series-1:var(--brand);--series-2:var(--accent);
+--font-heading:"Minion Pro",minion-pro,"Crimson Pro",Georgia,serif;--font-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+.rd.rd-dark{--page:#121212;--ink:#f5f5f2;--ink-muted:#b3b3ad;--brand:#ffdf6c;--raised:#1e1e1d;--sunken:#0a0a0a;--line:#2e2e2b;--success:#6fd6a3;--success-soft:#123527;--danger:#ff9a90;--danger-soft:#451a17;--shadow-overlay:0 8px 32px rgba(0,0,0,.6);--series-2:var(--ink-muted);color-scheme:dark;--on-brand:#000000}
+.rd{box-sizing:border-box;min-height:100vh;background:var(--page);color:var(--ink);font:400 16px/24px var(--font-body)}
+.rd *{box-sizing:border-box}
+/* Shared O&C. site header: logo, yellow divider, app name, pages as buttons (as in Contract Builder, LogiTrak and ShowBook) */
+.rd-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;padding:12px 20px;background:var(--raised);border-bottom:1px solid var(--line)}
+.rd-brand{display:flex;align-items:center;gap:16px;margin-right:36px;min-width:0}
+.rd-brand img{display:block;flex:none;height:28px;width:auto}
+.rd-brand img.rd-on-dark{display:none}
+.rd-dark .rd-brand img.rd-on-dark{display:block}
+.rd-dark .rd-brand img.rd-on-light{display:none}
+.rd-rule{flex:none;width:2px;height:34px;background:var(--accent)}
+.rd-app{font:500 28px/1 var(--font-heading);letter-spacing:-.01em;white-space:nowrap;text-box:trim-both cap alphabetic}
+.rd-app::after{content:"";display:inline-block;width:.18em;height:.18em;border-radius:50%;background:var(--accent);margin-left:.07em}
+.rd-nav{display:flex;flex-wrap:wrap;gap:8px}
+.rd-nav button{border:0;border-radius:6px;padding:7px 14px;background:var(--accent);color:var(--on-accent);font:600 14px/20px var(--font-body);cursor:pointer}
+.rd-nav button:hover{background:#ffeba6}
+.rd-nav button[aria-current="page"]{background:var(--ink);color:var(--page)}
+.rd-nav button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rd-theme{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-5px -12px -5px auto;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink);cursor:pointer}
+.rd-theme:hover{background:var(--sunken)}
+.rd-theme:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.rd-theme .rd-sun,.rd-dark .rd-theme .rd-moon{display:none}
+.rd-dark .rd-theme .rd-sun{display:block}
+@media print{.rd-theme,.rd-nav{display:none}.rd-page+.rd-page{break-before:page}}
+.rd-main{max-width:80rem;margin:0 auto;padding:32px 20px 64px}
+.rd-page{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.rd-page[hidden]{display:none}
+.rd h1{font:500 40px/46px var(--font-heading);letter-spacing:-.01em;margin:0 0 8px;color:var(--ink)}
+.rd h2{font:500 30px/36px var(--font-heading);margin:0 0 8px;color:var(--ink)}
+.rd p{margin:0}
+.rd-lead p{font-size:18px;line-height:28px}
+.rd b{font-weight:600}
+.rd .rd-sub{color:var(--ink-muted);max-width:42rem}
+.rd-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
+.rd-card{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:24px;min-width:0}
+.rd-kpi-label{font-size:14px;line-height:20px;font-weight:600}
+.rd-note{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.rd-num{display:block;font-size:30px;line-height:36px;font-weight:600;min-height:36px;margin:8px 0 4px;font-variant-numeric:lining-nums tabular-nums}
+.rd-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:48px 24px}
+.rd-two>section{min-width:0}
+.rd-chart{position:relative;min-height:250px;margin-top:16px}
+.rd-chart svg{display:block}
+.rd-chart .tick text{fill:var(--ink-muted);font:400 13px var(--font-body);font-variant-numeric:lining-nums tabular-nums}
+.rd-tip{position:absolute;pointer-events:none;background:var(--raised);border:1px solid var(--line);box-shadow:var(--shadow-overlay);border-radius:12px;padding:12px;font-size:13px;line-height:18px;width:170px}
+.rd-legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;line-height:18px;color:var(--ink-muted);margin-top:16px}
+.rd-key{display:inline-block;width:12px;height:12px;border-radius:9999px;border:1px solid var(--ink-muted);margin-right:8px;vertical-align:-1px}
+.rd-key-1{background:var(--series-1)}.rd-key-2{background:var(--series-2)}
+.rd-scroll{overflow-x:auto;margin-top:16px;background:var(--raised);border:1px solid var(--line);border-radius:12px}
+.rd table{border-collapse:collapse;width:100%;text-align:left;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.rd thead{background:var(--sunken)}
+.rd thead th{padding:8px 16px;font-size:14px;line-height:20px;font-weight:600;color:var(--ink-muted);white-space:nowrap}
+#broadcasts thead th,#broadcasts tbody th,#broadcasts tbody td{padding-left:10px;padding-right:10px}
+.rd tbody th,.rd tbody td{padding:12px 16px;border-top:1px solid var(--line);white-space:nowrap;vertical-align:top}
+.rd tbody th{font-weight:600}
+.rd tbody th.rd-name{white-space:normal;min-width:200px}
+.rd .rd-r{text-align:right}
+.rd td.rd-mute{color:var(--ink-muted)}
+.rd td.rd-flag{font-weight:600}
+.rd-badge{display:inline-flex;border-radius:4px;padding:2px 8px;font-size:13px;line-height:18px;font-weight:600}
+.rd-badge-ok{background:var(--success-soft);color:var(--success)}
+.rd-badge-bad{background:var(--danger-soft);color:var(--danger)}
+@media (max-width:1180px){.rd-brand{margin-right:0}.rd-app{font-size:24px}.rd-brand img{height:25px}}
+@media (max-width:700px){.rd-bar{padding:14px 16px 10px;gap:10px}.rd-brand{flex:1;gap:12px}.rd-brand img{height:clamp(19px,6.2vw,25px)}.rd-app{font-size:clamp(18px,5.4vw,24px)}.rd-rule{height:clamp(24px,7.6vw,32px)}.rd-nav{order:3;width:100%;gap:6px;flex-wrap:nowrap}.rd-nav button{flex:1 1 auto;min-height:42px;padding:6px 4px;white-space:nowrap}}
+@media (max-width:640px){.rd-main{padding:24px 16px 48px}.rd-page{gap:40px}.rd h1{font-size:30px;line-height:36px}.rd h2{font-size:22px;line-height:30px;font-weight:600}.rd-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.rd-card{padding:16px}.rd thead th,.rd tbody th,.rd tbody td{padding-left:10px;padding-right:10px}}
+.rd-account{display:flex;align-items:center;gap:14px;margin-left:auto;font-size:13px;line-height:18px}
+.rd-account a{color:inherit;padding:8px 0;text-underline-offset:2px;white-space:nowrap}
+.rd-account .rd-theme{margin-left:0}
+.rd-lead .rd-updated{margin-top:4px;font-size:13px;line-height:18px;color:var(--ink-muted)}
+@media (max-width:700px){.rd-person{display:none}.rd-account{gap:8px}}
+@media print{.rd-account a{display:none}}
+</style>
+</head>
+<body>
+<div class="rd">
+<header class="rd-bar"><div class="rd-brand"><img class="rd-on-light" src="/ortiz-and-co-logo.svg" alt="Ortiz&amp;Co." width="179" height="32"><img class="rd-on-dark" src="/ortiz-and-co-logo-reversed.svg" alt="Ortiz&amp;Co." width="179" height="32"><i class="rd-rule" aria-hidden="true"></i><span class="rd-app">Resend</span></div>
+<nav class="rd-nav" aria-label="Main"><button type="button" data-page="overview" aria-current="page">Overview</button><button type="button" data-page="broadcasts-page">Broadcasts</button><button type="button" data-page="audiences-page">Audiences</button></nav>
+<div class="rd-account"><span class="rd-person" data-draw="person"></span><a href="/api/auth/logout">Sign out</a><button type="button" class="rd-theme" aria-label="Dark theme" aria-pressed="false"><svg class="rd-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><svg class="rd-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></svg></button></div></header>
+<div class="rd-main">
+<section class="rd-page" id="overview">
+<div class="rd-lead">
+<h1>Overview</h1>
+<p><b data-draw="delivered" data-source="summary" data-field="delivered" data-row="0">—</b> of <b data-draw="sent" data-source="summary" data-field="sent" data-row="0">—</b> emails sent between <span data-draw="first_day">—</span> and <span data-draw="last_day">—</span> were delivered.</p>
+<p class="rd-updated" role="status" data-draw="updated"></p>
+</div>
+
+<section class="rd-kpis" aria-label="Last 30 days">
+<div class="rd-card" id="kpi-sent" data-embeddable><div class="rd-kpi-label">Emails sent</div><span class="rd-num" data-draw="sent" data-source="summary" data-field="sent" data-row="0">—</span><div class="rd-note">Last 30 days</div></div>
+<div class="rd-card" id="kpi-delivery" data-embeddable><div class="rd-kpi-label">Delivery rate</div><span class="rd-num" data-draw="delivery_rate" data-source="summary" data-field="delivery_rate" data-row="0">—</span><div class="rd-note">Last 30 days</div></div>
+<div class="rd-card" id="kpi-bounced" data-embeddable><div class="rd-kpi-label">Bounced</div><span class="rd-num" data-draw="bounced" data-source="summary" data-field="bounced" data-row="0">—</span><div class="rd-note">Last 30 days</div></div>
+<div class="rd-card" id="kpi-unsubscribed" data-embeddable><div class="rd-kpi-label">Unsubscribed</div><span class="rd-num" data-draw="unsubscribed" data-source="summary" data-field="unsubscribed" data-row="0">—</span><div class="rd-note">Last 30 days</div></div>
+<div class="rd-card" id="kpi-spam" data-embeddable><div class="rd-kpi-label">Spam complaints</div><span class="rd-num" data-draw="complained" data-source="summary" data-field="complained" data-row="0">—</span><div class="rd-note">Last 30 days</div></div>
+<div class="rd-card" id="kpi-opens" data-embeddable><div class="rd-kpi-label">Broadcast open rate</div><span class="rd-num" data-draw="open_rate" data-source="summary" data-field="open_rate" data-row="0">—</span><div class="rd-note">Broadcasts sent since tracking began Dec 23, 2026</div></div>
+<div class="rd-card" id="kpi-clicks" data-embeddable><div class="rd-kpi-label">Broadcast click rate</div><span class="rd-num" data-draw="click_rate" data-source="summary" data-field="click_rate" data-row="0">—</span><div class="rd-note">Broadcasts sent since tracking began Dec 23, 2026</div></div>
+</section>
+
+<section id="daily-volume" data-embeddable>
+<h2>Emails sent per day</h2>
+<p class="rd-sub">Last 30 days, New York time. “Other” is order confirmations, tests and individual emails.</p>
+<div class="rd-legend"><span><i class="rd-key rd-key-1"></i>Broadcasts</span><span><i class="rd-key rd-key-2"></i>Other</span></div>
+<div class="rd-chart" data-draw="daily" data-source="daily"></div>
+</section>
+
+<section id="problems" data-embeddable>
+<h2>Addresses to check</h2>
+<p class="rd-sub">Emails from about the last 30 days that bounced or are still delayed, by address.</p>
+<div class="rd-scroll"><table data-source="problems" data-row-key="address">
+<thead><tr><th data-field="address">Address</th><th class="rd-r" data-field="bounced">Bounced</th><th class="rd-r" data-field="delayed">Delayed</th><th class="rd-r" data-field="other">Other failure</th><th data-field="latest_on">Latest</th><th data-field="latest_email">Latest email</th></tr></thead>
+<tbody data-draw="problems"></tbody></table></div>
+</section>
+
+</section>
+
+<section class="rd-page" id="broadcasts-page" hidden>
+<section id="broadcasts">
+<h1>Broadcasts</h1>
+<p class="rd-sub">Every broadcast sent, newest first. Opens and clicks weren’t tracked before Dec 23, 2026 at 2:14 PM New York time. “Blocked” means Resend didn’t send because the address had bounced or complained before.</p>
+<div class="rd-scroll"><table data-source="broadcasts" data-row-key="id">
+<thead><tr><th data-field="name">Broadcast</th><th data-field="sent_on">Date</th><th class="rd-r" data-field="sent">Sent</th><th class="rd-r" data-field="delivered">Delivered</th><th class="rd-r" data-field="delivery_rate">Delivery rate</th><th class="rd-r" data-field="bounced">Bounced</th><th class="rd-r" data-field="suppressed">Blocked</th><th class="rd-r" data-field="unsubscribed">Unsubscribed</th><th class="rd-r" data-field="open_rate">Open rate</th><th class="rd-r" data-field="click_rate">Click rate</th></tr></thead>
+<tbody data-draw="broadcasts"></tbody></table></div>
+</section>
+</section>
+
+<section class="rd-page" id="audiences-page" hidden>
+<h1>Audiences and domains</h1>
+<div class="rd-two">
+<section id="audiences" data-embeddable>
+<h2>Audiences</h2>
+<p class="rd-sub"><b data-draw="contacts" data-source="summary" data-field="contacts" data-row="0">—</b> contacts in total. One contact can be in several audiences.</p>
+<div class="rd-scroll"><table data-source="audiences" data-row-key="audience">
+<thead><tr><th data-field="audience">Audience</th><th class="rd-r" data-field="contacts">Contacts</th><th class="rd-r" data-field="unsubscribed">Unsubscribed</th></tr></thead>
+<tbody data-draw="audiences"></tbody></table></div>
+</section>
+<section id="domains" data-embeddable>
+<h2>Sending domains</h2>
+<p class="rd-sub">“Sent” covers the last 30 days. Tracking is opens and clicks.</p>
+<div class="rd-scroll"><table data-source="domains" data-row-key="domain">
+<thead><tr><th data-field="domain">Domain</th><th data-field="sending">Sending</th><th data-field="tracking">Tracking</th><th class="rd-r" data-field="sent">Sent</th></tr></thead>
+<tbody data-draw="domains"></tbody></table></div>
+</section>
+</div>
+</section>
+</div>
+</div>
+<script src="/d3.min.js"></script>
+<script src="/dash.js"></script>
+<script>{
+// Light until the reader presses the button, then their choice is kept in this browser.
+const themeKey = 'rd-theme-choice';
+let dark = false;
+try { dark = localStorage.getItem(themeKey) === 'dark'; } catch {}
+const showTheme = () => {
+  document.querySelectorAll('.rd').forEach((el) => el.classList.toggle('rd-dark', dark));
+  document.querySelectorAll('.rd-theme').forEach((el) => el.setAttribute('aria-pressed', dark));
+};
+document.querySelectorAll('.rd-theme').forEach((el) => el.addEventListener('click', () => {
+  dark = !dark;
+  try { localStorage.setItem(themeKey, dark ? 'dark' : 'light'); } catch {}
+  showTheme();
+}));
+showTheme();
+
+// Pages: one shows at a time, and a link to anything inside a page opens that page.
+const showPage = (id) => {
+  document.querySelectorAll('.rd-page').forEach((p) => { p.hidden = p.id !== id; });
+  document.querySelectorAll('.rd-nav button').forEach((b) => {
+    if (b.dataset.page === id) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+};
+const openHash = () => {
+  const el = document.getElementById(location.hash.slice(1));
+  const page = el && el.closest('.rd-page');
+  if (page) showPage(page.id);
+};
+document.querySelectorAll('.rd-nav button').forEach((b) => b.addEventListener('click', () => {
+  showPage(b.dataset.page);
+  dash.setLink(b.dataset.page);
+}));
+addEventListener('hashchange', openHash);
+openHash();
+let beforePrint = null;
+addEventListener('beforeprint', () => {
+  beforePrint ??= [...document.querySelectorAll('.rd-page')].filter((p) => p.hidden);
+  beforePrint.forEach((p) => { p.hidden = false; });
+});
+addEventListener('afterprint', () => {
+  (beforePrint || []).forEach((p) => { p.hidden = true; });
+  beforePrint = null;
+});
+
+const fmt = d3.format(',');
+const day = (s) => { const d = d3.utcParse('%Y-%m-%d')(s); return d ? d3.utcFormat('%b %-d')(d) : s; };
+const fullDay = (s) => { const d = d3.utcParse('%Y-%m-%d')(s); return d ? d3.utcFormat('%b %-d, %Y')(d) : s; };
+const isNum = (v) => v !== null && v !== '' && !isNaN(+v);
+const pct = (v) => isNum(v) ? `${+v}%` : v;
+const pct1 = (v) => isNum(v) ? `${(+v).toFixed(1)}%` : v;
+const num = (v) => isNum(v) ? fmt(+v) : (v ?? '—');
+
+const one = (name, f) => dash.draw(name, (el) => {
+  const s = dash.data('summary');
+  const v = s.status === 'ok' && s.data[0] ? f(s.data[0][name]) : '—';
+  el.textContent = v;
+  if (el.classList.contains('rd-num')) el.style.fontSize = isNum(String(v).replace(/[,%]/g, '')) ? '' : '22px';
+});
+['sent', 'delivered', 'bounced', 'unsubscribed', 'complained', 'contacts'].forEach((n) => one(n, num));
+['delivery_rate', 'open_rate', 'click_rate'].forEach((n) => one(n, pct));
+['first_day', 'last_day'].forEach((n) => one(n, day));
+
+// cols: [column, formatter, class or function giving one]
+const table = (id, key, cols, empty) => dash.draw(id, (body) => {
+  const s = dash.data(id);
+  const message = (t) => {
+    const tr = document.createElement('tr'), td = document.createElement('td');
+    td.colSpan = cols.length; td.className = 'rd-mute'; td.textContent = t;
+    tr.append(td); body.replaceChildren(tr);
+  };
+  if (s.status === 'loading') return message('Loading…');
+  if (s.status !== 'ok') return message('This table couldn’t be loaded.');
+  if (!s.data.length) return message(empty);
+  body.replaceChildren(...s.data.map((r) => {
+    const tr = document.createElement('tr');
+    tr.dataset.key = r[key];
+    cols.forEach(([c, f, cls]) => {
+      const td = document.createElement(c === cols[0][0] ? 'th' : 'td');
+      if (td.tagName === 'TH') td.scope = 'row';
+      if (c === 'sending') {
+        const badge = document.createElement('span');
+        badge.className = `rd-badge ${r[c] === 'Ready' ? 'rd-badge-ok' : 'rd-badge-bad'}`;
+        badge.textContent = f(r[c]);
+        td.append(badge);
+      } else {
+        td.className = (typeof cls === 'function' ? cls(r[c]) : cls) || '';
+        td.textContent = f(r[c]);
+      }
+      tr.append(td);
+    });
+    return tr;
+  }));
+});
+const text = (v) => v ?? '';
+const right = 'rd-r';
+const alert = (v) => +v > 0 ? 'rd-r rd-flag' : 'rd-r';
+const maybe = (v) => isNum(v) ? 'rd-r' : 'rd-r rd-mute';
+table('broadcasts', 'id', [['name', text, 'rd-name'], ['sent_on', fullDay, 'rd-date'], ['sent', num, right], ['delivered', num, right], ['delivery_rate', pct1, right], ['bounced', num, alert], ['suppressed', num, right], ['unsubscribed', num, right], ['open_rate', pct1, maybe], ['click_rate', pct1, maybe]], 'No broadcasts sent yet.');
+table('problems', 'address', [['address', text], ['bounced', num, alert], ['delayed', num, right], ['other', num, right], ['latest_on', day, 'rd-date'], ['latest_email', text, 'rd-name']], 'No bounced or delayed emails.');
+table('audiences', 'audience', [['audience', text], ['contacts', num, right], ['unsubscribed', num, right]], 'No audiences yet.');
+table('domains', 'domain', [['domain', text], ['sending', text], ['tracking', text], ['sent', num, right]], 'No sending domains yet.');
+
+dash.draw('daily', (el) => {
+  const s = dash.data('daily');
+  if (s.status !== 'ok') { el.textContent = s.status === 'loading' ? 'Loading…' : 'This chart couldn’t be loaded.'; return; }
+  const rows = s.data.map((r) => ({day: r.day, sent: +r.sent, b: +r.from_broadcasts, o: +r.other, bounced: +r.bounced}));
+  el.replaceChildren();
+  const W = el.clientWidth, H = 250, m = {t: 18, r: 6, b: 26, l: 34};
+  const x = d3.scaleBand(rows.map((r) => r.day), [m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear([0, d3.max(rows, (r) => r.sent) || 1], [H - m.b, m.t]).nice(4);
+  const total = d3.sum(rows, (r) => r.sent);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', `Bar chart of emails sent per day, ${fmt(total)} in total over ${rows.length} days`);
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)))
+    .call((g) => { g.select('.domain').remove(); g.selectAll('line').style('stroke', 'var(--line)'); });
+  const step = Math.ceil(rows.length / Math.max(2, Math.floor(W / 80)));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(rows.filter((_, i) => (rows.length - 1 - i) % step === 0 && x(rows[i].day) > m.l + 12).map((r) => r.day)).tickFormat(day).tickSize(0).tickPadding(8))
+    .call((g) => { g.select('.domain').style('stroke', 'var(--ink-muted)'); g.select('.tick:last-of-type text').attr('text-anchor', 'end').attr('x', x.bandwidth() / 2); });
+  const seg = (lo, hi, c) => svg.append('g').selectAll('rect').data(rows.filter((r) => hi(r) > lo(r))).join('rect')
+    .attr('x', (r) => x(r.day)).attr('width', x.bandwidth()).attr('y', (r) => y(hi(r))).attr('height', (r) => y(lo(r)) - y(hi(r))).style('fill', c).style('stroke', 'var(--ink-muted)').style('stroke-width', 1);
+  seg(() => 0, (r) => r.b, 'var(--series-1)');
+  seg((r) => r.b, (r) => r.b + r.o, 'var(--series-2)');
+  const tip = d3.select(el).append('div').attr('class', 'rd-tip').style('display', 'none');
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (r) => x(r.day) - x.step() * 0.125).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b)
+    .style('fill', 'transparent')
+    .on('pointerenter pointerdown', (e, r) => {
+      tip.style('display', null).selectAll('div').data([fullDay(r.day), `Broadcasts: ${fmt(r.b)}`, `Other: ${fmt(r.o)}`, `Bounced: ${fmt(r.bounced)}`]).join('div').text((d) => d);
+      tip.style('top', '4px').style('left', `${Math.max(0, x(r.day) > W / 2 ? x(r.day) - 178 : x(r.day) + x.bandwidth() + 8)}px`);
+    });
+  svg.on('pointerleave', () => tip.style('display', 'none'));
+});
+}</script>
+</body>
+</html>

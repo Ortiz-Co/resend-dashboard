@@ -1,36 +1,35 @@
 # Resend dashboard
 
-Email performance for our Resend account: the last 30 days, every broadcast, addresses to check, audiences and sending domains.
+How Ortiz&Co. emails are doing: broadcasts, daily sends, bounces, audiences and sending domains. It is made for https://resend.ortizandco.com, hosted on Vercel from the `main` branch, behind Microsoft 365 sign-in. Setup works the same way as ShowBook and Contract Builder.
 
-**Live page:** https://claude.ai/artifact/YQ82Yf3firFj3Umv7NjsuB (private to its owner until shared)
+## Setup
 
-## What's here
+1. **Resend.** Create an API key at https://resend.com/api-keys with *Full access*. A key with *Sending access* cannot read the numbers. The site itself only reads.
+2. **Microsoft Entra admin center.** Under App registrations, register an app for *this organization only*, with the **Web** redirect address `https://resend.ortizandco.com/api/auth/callback`. Then create a client secret under Certificates & secrets.
+3. **Vercel.** Import this repository and add these environment variables. Mark the two secrets Sensitive.
 
-| Path | What it is |
-| --- | --- |
-| `page/index.html` | The dashboard page: markup, styles and scripts |
-| `scripts/refresh.py` | Pulls the numbers from Resend and writes them as CSV files |
+   | Name | Value |
+   | --- | --- |
+   | `ENTRA_TENANT_ID` | Directory (tenant) ID, not the domain name |
+   | `ENTRA_CLIENT_ID` | Application (client) ID |
+   | `ENTRA_CLIENT_SECRET` | The client secret's *Value* |
+   | `RESEND_API_KEY` | The key from step 1 |
 
-The numbers themselves are not in this repo, because they include people's email addresses. `data/` is ignored.
+   Until all four are set, the site shows only a page that lists what is missing. Redeploy after changing one.
+4. **Domain.** Add `resend.ortizandco.com` under Settings > Domains in Vercel, then add the DNS record it shows at GoDaddy.
 
-## How it runs
+Never put a key or secret in this repository or in a chat.
 
-The page runs inside Claude, as a dashboard artifact. Claude supplies `d3` and `dash`, which hands the page its data, so opening `page/index.html` directly in a browser shows an empty page. The fonts and logos (`/_blob/…`) are files attached to the artifact, copied from our design system.
+**Who can get in:** everyone in the Microsoft 365 organization, unless *Assignment required* is turned on for the app in Entra (Enterprise applications > the app > Properties). The page shows some recipients' email addresses. Sign-in lasts 12 hours. Changing the client secret signs everyone out, and Microsoft secrets expire, so note the date.
 
-This repo is a copy of the page. Pushing here does not change the live dashboard, and words edited on the live page do not come back here by themselves.
+## How it works
 
-## Refreshing the numbers
+- `middleware.js` blocks everything until sign-in, except the sign-in screen, its two fonts and the icon. `api/auth.js` does the Microsoft sign-in.
+- `api/data.js` and `lib/resend.js` read the numbers from Resend, with GET requests only. Each server copy keeps a reading for 10 minutes, so numbers can be up to 10 minutes old.
+- Search engines are told not to index any page.
+- The page is `page/index.html`. After changing it, run `npm run build:page`, which makes `index.html` for the website, and commit both.
+- `npm test` checks sign-in. `npm run dev` runs the site on http://localhost:4600 with a stand-in for Microsoft; set `RESEND_API_KEY` to see numbers.
 
-```sh
-python3 scripts/refresh.py data
-```
+## The earlier copy in Claude
 
-This makes read-only requests to Resend and writes six files: `summary`, `daily`, `broadcasts`, `problems`, `audiences` and `domains`. Each one is then uploaded to the dashboard under the same name.
-
-The script needs Python 3.11 or later and `curl`. It sends no API key of its own: in Claude's cloud environment the key is added to requests to `api.resend.com` outside the script. Anywhere else, the script would need to be changed to send one. Never commit a key.
-
-## Good to know
-
-- Opens and clicks are tracked on `events.ortizandco.com` from December 23, 2026 at 2:14 PM New York time. Earlier broadcasts show "Not tracked". That start time is `TRACKING_SINCE` in `scripts/refresh.py`.
-- Resend's account-wide numbers go back about 30 days. Broadcast results go back further because they are looked up one by one.
-- Colors, type and spacing are copied from the O&C. Design System into the page's CSS. When the design system changes, update the values at the top of `page/index.html`.
+`page/index.html` is also the page of the private dashboard in Claude, https://claude.ai/artifact/YQ82Yf3firFj3Umv7NjsuB. That copy shows saved numbers, and pushing here does not change it. `scripts/refresh.py OUT_DIR` writes the files it uses. Never commit those files: they hold email addresses.
