@@ -33,7 +33,7 @@ export default async function handler(req, res) {
     const flow = await open(readCookie(req.headers.cookie, FLOW), 'flow');
     if (url.searchParams.get('error')) return page(res, 403, 'Sign-in did not finish', 'Microsoft did not approve the sign-in. If this keeps happening, ask your administrator for access.');
     if (!flow || !url.searchParams.get('code') || url.searchParams.get('state') !== flow.state) return page(res, 400, 'That sign-in link has expired', 'Please start again.');
-    const r = await fetch(`${authority()}/oauth2/v2.0/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: env.ENTRA_CLIENT_ID.trim(), client_secret: env.ENTRA_CLIENT_SECRET, grant_type: 'authorization_code', code: url.searchParams.get('code'), redirect_uri: callback(req), code_verifier: flow.verifier }) });
+    const r = await fetch(`${authority()}/oauth2/v2.0/token`, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ client_id: env.ENTRA_CLIENT_ID.trim(), client_secret: env.ENTRA_CLIENT_SECRET.trim(), grant_type: 'authorization_code', code: url.searchParams.get('code'), redirect_uri: callback(req), code_verifier: flow.verifier }) });
     const tokens = await r.json();
     if (!r.ok || !tokens.id_token) { console.error('token exchange failed', tokens.error, String(tokens.error_description || '').slice(0, 200)); return page(res, 502, 'Sign-in did not finish', 'Microsoft refused the request. An administrator should check the client ID and secret.'); }
     jwks ??= createRemoteJWKSet(new URL(`${authority()}/discovery/v2.0/keys`));
