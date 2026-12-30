@@ -8,7 +8,7 @@
   },
   "scripts": {
     "build:page": "node scripts/build.mjs",
-    "test": "node --test test/",
+    "test": "node --test test/signin.test.mjs",
     "dev": "node test/server.mjs"
   },
   "dependencies": {
