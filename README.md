@@ -14,13 +14,14 @@ How Ortiz&Co. emails are doing: broadcasts, daily sends, bounces, audiences and 
    | `ENTRA_CLIENT_ID` | Application (client) ID |
    | `ENTRA_CLIENT_SECRET` | The client secret's *Value* |
    | `RESEND_API_KEY` | The key from step 1 |
+   | `ADMIN_EMAILS` | Work sign-in addresses of the people who may use the site, separated by commas |
 
-   Until all four are set, the site shows only a page that lists what is missing. Redeploy after changing one.
+   Until all five are set, the site shows only a page that lists what is missing. Redeploy after changing one.
 4. **Domain.** Add `campaigns.ortizandco.com` under Settings > Domains in Vercel, then add the DNS record it shows at GoDaddy. The site first lived at `resend.ortizandco.com`, which now forwards to the new address.
 
 Never put a key or secret in this repository or in a chat.
 
-**Who can get in:** everyone in the Microsoft 365 organization, unless *Assignment required* is turned on for the app in Entra (Enterprise applications > the app > Properties). The page shows some recipients' email addresses. Sign-in lasts 12 hours. Changing the client secret signs everyone out, and Microsoft secrets expire, so note the date.
+**Who can get in:** only the people listed in `ADMIN_EMAILS`. Everyone else is turned away after signing in. To add or remove someone, change the list in Vercel and redeploy. Keep the addresses out of this repository. The page shows some recipients' email addresses. Sign-in lasts 12 hours. Changing the client secret signs everyone out, and Microsoft secrets expire, so note the date.
 
 ## How it works
 

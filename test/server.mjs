@@ -5,7 +5,7 @@ import { SignJWT, exportJWK, generateKeyPair } from 'jose';
 
 export const TENANT = '11111111-1111-1111-1111-111111111111', CLIENT = 'test-client';
 export async function start({ port = 4600, msPort = 4601 } = {}) {
-  Object.assign(process.env, { ENTRA_TENANT_ID: TENANT, ENTRA_CLIENT_ID: CLIENT, ENTRA_CLIENT_SECRET: 'test-secret', RESEND_API_KEY: process.env.RESEND_API_KEY || 're_test', TEST_LOGIN_BASE: `http://localhost:${msPort}` });
+  Object.assign(process.env, { ENTRA_TENANT_ID: TENANT, ENTRA_CLIENT_ID: CLIENT, ENTRA_CLIENT_SECRET: 'test-secret', RESEND_API_KEY: process.env.RESEND_API_KEY || 're_test', ADMIN_EMAILS: 'test@example.com, Second@example.com', TEST_LOGIN_BASE: `http://localhost:${msPort}` });
   const { publicKey, privateKey } = await generateKeyPair('RS256');
   const jwk = { ...await exportJWK(publicKey), kid: 'k', alg: 'RS256' };
   const ms = { claims: {}, issuer: `http://localhost:${msPort}/${TENANT}/v2.0` }, codes = new Map();
