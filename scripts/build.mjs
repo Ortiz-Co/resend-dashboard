@@ -18,7 +18,8 @@ swap('</style>', `.rd-account{display:flex;align-items:center;gap:14px;margin-le
 .rd-account a{color:inherit;padding:8px 0;text-underline-offset:2px;white-space:nowrap}
 .rd-account .rd-theme{margin-left:0}
 .rd-lead .rd-updated{margin-top:4px;font-size:13px;line-height:18px;color:var(--ink-muted)}
-@media (max-width:700px){.rd-person{display:none}.rd-account{gap:8px}}
+@media (max-width:960px){.rd-person{display:none}}
+@media (max-width:700px){.rd-account{gap:8px}}
 @media (max-width:430px){.rd-brand{gap:9px}.rd-brand img{height:5.2vw}.rd-app{font-size:4.7vw}.rd-rule{height:6.4vw}.rd-account{gap:2px}}
 @media print{.rd-account a{display:none}}
 </style>`);
