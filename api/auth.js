@@ -18,7 +18,7 @@ function page(res, status, title, text, link = ['/api/auth/login', 'Try again'],
 }
 const NOTE = "Use your Ortiz&amp;Co. work account. If you can't get in, ask an administrator for access.";
 export default async function handler(req, res) {
-  if (missingSettings().length) return page(res, 503, 'The Resend dashboard is not set up yet', 'An administrator still needs to finish the settings.', null);
+  if (missingSettings().length) return page(res, 503, 'The Campaigns dashboard is not set up yet', 'An administrator still needs to finish the settings.', null);
   const url = new URL(req.url, 'http://x'); const step = url.searchParams.get('step') || url.pathname.split('/').pop();
   if (step === 'welcome') return page(res, 200, 'Welcome back', 'Sign in to see how our emails are doing.', [`/api/auth/login?return=${encodeURIComponent(safeReturn(url.searchParams.get('return')))}`, 'Sign in with Microsoft'], NOTE);
   if (step === 'login') {

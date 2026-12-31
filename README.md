@@ -1,4 +1,4 @@
-# Resend dashboard
+# Campaigns dashboard
 
 How Ortiz&Co. emails are doing: broadcasts, daily sends, bounces, audiences and sending domains. It is made for https://campaigns.ortizandco.com, hosted on Vercel from the `main` branch, behind Microsoft 365 sign-in. Setup works the same way as ShowBook and Contract Builder.
 

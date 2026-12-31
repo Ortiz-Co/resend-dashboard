@@ -19,6 +19,7 @@ swap('</style>', `.rd-account{display:flex;align-items:center;gap:14px;margin-le
 .rd-account .rd-theme{margin-left:0}
 .rd-lead .rd-updated{margin-top:4px;font-size:13px;line-height:18px;color:var(--ink-muted)}
 @media (max-width:700px){.rd-person{display:none}.rd-account{gap:8px}}
+@media (max-width:430px){.rd-brand{gap:9px}.rd-brand img{height:5.2vw}.rd-app{font-size:4.7vw}.rd-rule{height:6.4vw}.rd-account{gap:2px}}
 @media print{.rd-account a{display:none}}
 </style>`);
 swap('<button type="button" class="rd-theme"', '<div class="rd-account"><span class="rd-person" data-draw="person"></span><a href="/api/auth/logout">Sign out</a><button type="button" class="rd-theme"');
@@ -35,5 +36,5 @@ writeFileSync(at('index.html'), `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="icon" type="image/png" href="/favicon.png">
-<title>Resend | Ortiz&amp;Co.</title>
+<title>Campaigns | Ortiz&amp;Co.</title>
 ${s}`);
