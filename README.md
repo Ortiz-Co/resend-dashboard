@@ -1,11 +1,11 @@
 # Resend dashboard
 
-How Ortiz&Co. emails are doing: broadcasts, daily sends, bounces, audiences and sending domains. It is made for https://resend.ortizandco.com, hosted on Vercel from the `main` branch, behind Microsoft 365 sign-in. Setup works the same way as ShowBook and Contract Builder.
+How Ortiz&Co. emails are doing: broadcasts, daily sends, bounces, audiences and sending domains. It is made for https://campaigns.ortizandco.com, hosted on Vercel from the `main` branch, behind Microsoft 365 sign-in. Setup works the same way as ShowBook and Contract Builder.
 
 ## Setup
 
 1. **Resend.** Create an API key at https://resend.com/api-keys with *Full access*. A key with *Sending access* cannot read the numbers. The site itself only reads.
-2. **Microsoft Entra admin center.** Under App registrations, register an app for *this organization only*, with the **Web** redirect address `https://resend.ortizandco.com/api/auth/callback`. Then create a client secret under Certificates & secrets.
+2. **Microsoft Entra admin center.** Under App registrations, register an app for *this organization only*, with the **Web** redirect address `https://campaigns.ortizandco.com/api/auth/callback`. Then create a client secret under Certificates & secrets.
 3. **Vercel.** Import this repository and add these environment variables. Mark the two secrets Sensitive.
 
    | Name | Value |
@@ -16,7 +16,7 @@ How Ortiz&Co. emails are doing: broadcasts, daily sends, bounces, audiences and 
    | `RESEND_API_KEY` | The key from step 1 |
 
    Until all four are set, the site shows only a page that lists what is missing. Redeploy after changing one.
-4. **Domain.** Add `resend.ortizandco.com` under Settings > Domains in Vercel, then add the DNS record it shows at GoDaddy.
+4. **Domain.** Add `campaigns.ortizandco.com` under Settings > Domains in Vercel, then add the DNS record it shows at GoDaddy. The site first lived at `resend.ortizandco.com`, which now forwards to the new address.
 
 Never put a key or secret in this repository or in a chat.
 
